@@ -3,112 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixel Vibe Radio</title>
-<meta name="description" content="Pixel Vibe Radio: 24/7 café and study music on YouTube. Classical piano and lofi with pixel-art café scenes.">
+<title>Pixel Vibe Radio: 24/7 café & study music</title>
+<meta name="description" content="Pixel Vibe Radio: a 24/7 café and study music stream on YouTube. Classical piano and lofi, with a new pixel-art city café every few hours.">
+<meta name="theme-color" content="#1c1511">
 <style>
-  :root {
-    --bg: #f7f1e8;
-    --card: #fffaf3;
-    --text: #2b2420;
-    --muted: #6b5d52;
-    --accent: #b5563b;
-    --accent-text: #ffffff;
-    --border: #e6d9c8;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1b1714;
-      --card: #25201c;
-      --text: #f1e8dd;
-      --muted: #b8a999;
-      --accent: #e08a63;
-      --accent-text: #1b1714;
-      --border: #3a322b;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    line-height: 1.6;
-  }
-  main {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 56px 16px 40px;
-  }
-  .badge {
-    display: inline-block;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 4px 12px;
-    margin-bottom: 20px;
-  }
-  h1 {
-    font-size: clamp(2rem, 6vw, 2.8rem);
-    line-height: 1.15;
-    margin: 0 0 12px;
-  }
-  .lead {
-    font-size: 1.15rem;
-    color: var(--muted);
-    margin: 0 0 32px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 24px;
-    margin-bottom: 24px;
-  }
-  .card h2 { font-size: 1.1rem; margin: 0 0 12px; }
-  ul { margin: 0; padding-left: 20px; }
-  li { margin: 6px 0; }
-  .button {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--accent-text);
-    text-decoration: none;
-    font-weight: 600;
-    padding: 12px 22px;
-    border-radius: 10px;
-  }
-  .button:hover { opacity: 0.9; }
-  a { color: var(--accent); }
-  footer {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 0 16px 40px;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
+  :root{--bg:#1c1511;--bg2:#241a14;--card:#2b2019;--text:#f3e6d3;--muted:#c2ab92;--accent:#f0a05a;--accent2:#e5774f;--ink:#1c1511;--border:#4a372a}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;min-height:100vh;color:var(--text);line-height:1.65;
+    font-family:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+    background-color:var(--bg);
+    background-image:
+      linear-gradient(45deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.025) 75%),
+      linear-gradient(45deg,rgba(255,255,255,.025) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.025) 75%),
+      radial-gradient(ellipse at 50% 0%,rgba(240,160,90,.18),transparent 60%);
+    background-size:8px 8px,8px 8px,100% 100%;background-position:0 0,4px 4px,0 0}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0,rgba(0,0,0,.14) 1px,transparent 1px,transparent 3px)}
+  main{max-width:720px;margin:0 auto;padding:56px 18px 24px;position:relative}
+  .badge{display:inline-block;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--accent);padding:4px 10px;margin-bottom:22px;box-shadow:3px 3px 0 var(--accent2)}
+  .badge::before{content:"";display:inline-block;width:8px;height:8px;background:#c0392b;margin-right:8px;animation:blink 1.4s steps(2) infinite}
+  @keyframes blink{50%{opacity:.15}}
+  h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.15;margin:0 0 14px;text-shadow:3px 3px 0 #000}
+  h1 span{color:var(--accent)}
+  .lead{font-size:1.1rem;color:var(--muted);margin:0 0 30px}
+  .button{display:inline-block;background:var(--accent);color:var(--ink);text-decoration:none;font-weight:700;font-size:1.15rem;padding:16px 28px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--accent2);transition:transform .08s,box-shadow .08s}
+  .button:hover,.button:focus-visible{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--accent2)}
+  .button:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--accent2)}
+  .cta{margin:0 0 40px}
+  .card{background:var(--card);border:3px solid var(--border);padding:20px 22px;margin-bottom:22px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+  .card h2{font-size:1.05rem;margin:0 0 10px;color:var(--accent)}
+  .card p{margin:0 0 8px}
+  ul,ol{margin:0;padding-left:22px}
+  li{margin:6px 0}
+  li::marker{color:var(--accent)}
+  .cities{color:var(--muted)}
+  a{color:var(--accent)}
+  a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  footer{max-width:720px;margin:0 auto;padding:16px 18px 44px;color:var(--muted);font-size:.9rem;position:relative}
+  footer a{margin-right:14px}
+  @media (prefers-reduced-motion:reduce){.badge::before{animation:none}.button{transition:none}}
 </style>
 </head>
 <body>
 <main>
   <span class="badge">Live 24/7</span>
-  <h1>Pixel Vibe Radio: 24/7 café &amp; study music</h1>
-  <p class="lead">A calm live stream for studying, working and relaxing.</p>
+  <h1>Pixel Vibe <span>Radio</span></h1>
+  <p class="lead">Cozy café &amp; study music, playing all day and all night. Grab a drink. Press play. Get things done.</p>
+
+  <p class="cta"><a class="button" href="https://www.youtube.com/channel/UCJC9Me606_HtJc0zPGTdQ3Q">&#9654; Watch live on YouTube</a></p>
 
   <section class="card">
-    <h2>What you will hear and see</h2>
-    <ul>
-      <li>Classical piano and soft lofi music.</li>
-      <li>Pixel-art café scenes.</li>
-      <li>The stream travels from country to country, with a new café scene for each one.</li>
-    </ul>
+    <h2>What is this?</h2>
+    <p>A live stream that never stops. It plays classical piano and soft lofi, with a pixel-art café on screen.</p>
+    <p>Good for studying, working, reading, or just chilling.</p>
   </section>
 
-  <p><a class="button" href="https://www.youtube.com/channel/UCJC9Me606_HtJc0zPGTdQ3Q">Watch on YouTube</a></p>
+  <section class="card">
+    <h2>A new café every ~11 hours</h2>
+    <p>The scene travels around the world. Every ~11 hours, you get a new city café.</p>
+    <p class="cities">Paris &middot; Tokyo &middot; Rome &middot; and more.</p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ul>
+      <li>It runs 24/7 on a small home server.</li>
+      <li>The music plays by itself.</li>
+      <li>The scene changes by itself, too.</li>
+      <li>No signup. No ads from this site. Just press play on YouTube.</li>
+    </ul>
+  </section>
 </main>
 <footer>
-  <p><a href="privacy.html">Privacy Policy</a></p>
+  <a href="privacy.html">Privacy Policy</a>
 </footer>
 </body>
 </html>
